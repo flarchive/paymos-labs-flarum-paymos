@@ -2,13 +2,13 @@
 
 > **Read-only archive of released versions of paymos/flarum-paymos.** Not for installation: use [Packagist](https://packagist.org/packages/paymos/flarum-paymos) or the [upstream repository](https://github.com/Paymos-labs/flarum-paymos).
 
-**0** versions archived · Latest: [`v1.0.0`](https://github.com/flarchive/paymos-labs-flarum-paymos/tree/archive/v1.0.0) · License: `MIT` · Flarum: `^1.8`
+**1** versions archived · Latest: [`v1.0.0`](https://github.com/flarchive/paymos-labs-flarum-paymos/tree/archive/v1.0.0) · License: `MIT` · Flarum: `^1.8`
 
 ## Archived Versions
 
 | Version | Released | Flarum | Source |
 |---|---|---|---|
-| — | — | — | — |
+| `v1.0.0` | 2026-12-15 | `^1.8` | [Browse](https://github.com/flarchive/paymos-labs-flarum-paymos/tree/archive/v1.0.0) |
 
 Catalog entry: [packages/paymos-labs-flarum-paymos.json](https://github.com/flarchive/archive-index/blob/main/packages/paymos-labs-flarum-paymos.json)
 
