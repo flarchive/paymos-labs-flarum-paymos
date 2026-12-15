@@ -1,0 +1,21 @@
+paymos-paymos:
+  admin:
+    settings:
+      enabled_label: Enable Paymos crypto payments
+      enabled_help: Expose the non-sensitive Paymos enabled flag to the forum frontend. Credentials and secrets are never serialized to the forum payload.
+      api_key_label: Paymos API Key
+      api_key_help: Enter your Paymos Payment API key (pk_live_* for Production or pk_test_* for Sandbox) or Payout API key (rk_live_* / rk_test_*). Both environments use https://api.paymos.io.
+      api_secret_label: Paymos API Secret
+      api_secret_help: HMAC-SHA256 signing secret paired with your Paymos API key (sk_live_* or sk_test_*). Stored server-side only.
+      project_id_label: Default Project ID
+      project_id_help: Optional default Paymos project identifier (for example, prj_1) used when creating invoices or payment channels.
+      webhook_secret_label: Primary Webhook Signing Secret
+      webhook_secret_help: Secret (whsec_*) used to verify the X-Webhook-Signature header on POST /api/paymos/webhook.
+      secondary_webhook_secret_label: Secondary Webhook Signing Secret
+      secondary_webhook_secret_help: Optional previous webhook secret accepted alongside the primary secret during 24-hour secret rotation.
+      webhook_tolerance_label: Webhook Timestamp Tolerance (seconds)
+      webhook_tolerance_help: Maximum allowed timestamp skew in seconds (1 to 3600, default 300).
+      http_timeout_label: API HTTP Timeout (seconds)
+      http_timeout_help: Outbound HTTPS request timeout to https://api.paymos.io in seconds (5 to 60, default 15).
+    permissions:
+      create_invoices_label: Create Paymos payment invoices
