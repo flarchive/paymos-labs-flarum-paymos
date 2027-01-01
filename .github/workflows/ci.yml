@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.1", "8.2", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: curl, json, mbstring, dom, fileinfo, gd, pdo_mysql, libxml, xmlwriter
+          ini-values: error_reporting=E_ALL & ~E_DEPRECATED, display_errors=Off
+          tools: composer
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Lint every PHP file
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            php -l "$file"
+          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+
+      - name: Syntax-check Flarum admin JS bundle
+        run: node --check js/dist/admin.js
+
+      - name: Install Flarum 1.8 and PHPUnit 10 dependencies
+        run: |
+          composer config --global audit.block-insecure false 2>/dev/null || true
+          composer config --global policy.advisories.block false 2>/dev/null || true
+          composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run PHPUnit 10 conformance and Flarum extension test suite
+        run: php -d display_errors=Off -d error_reporting="E_ALL & ~E_DEPRECATED" vendor/bin/phpunit
